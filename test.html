@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mock Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>⏱️ Mock Test</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="notes.html">Notes</a>
+<a href="quiz.html">Quiz</a>
+</nav>
+</header>
+
+<div class="container">
+
+<p id="timer">Time: 60</p>
+
+<div class="card">
+<h3 id="q">Loading...</h3>
+
+<button onclick="ans(0)">A</button>
+<button onclick="ans(1)">B</button>
+<button onclick="ans(2)">C</button>
+</div>
+
+</div>
+
+<script>
+let time=60;
+let t=setInterval(()=>{
+time--;
+document.getElementById("timer").innerText="Time: "+time;
+if(time<=0){
+clearInterval(t);
+window.location="result.html";
+}
+},1000);
+
+let i=0;
+
+let qlist=["2+2=?","Capital of India?"];
+
+function load(){
+document.getElementById("q").innerText=qlist[i];
+}
+
+function ans(){
+i++;
+if(i<qlist.length){
+load();
+}else{
+window.location="result.html";
+}
+}
+
+load();
+</script>
+
+</body>
+</html>

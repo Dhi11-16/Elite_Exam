@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>🧠 Quiz</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="notes.html">Notes</a>
+<a href="test.html">Test</a>
+</nav>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3 id="q">Question</h3>
+
+<button onclick="ans(0)">Option A</button>
+<button onclick="ans(1)">Option B</button>
+<button onclick="ans(2)">Option C</button>
+
+<p id="score"></p>
+</div>
+
+</div>
+
+<script>
+let i=0;
+let score=0;
+
+let qlist=[
+"HTML stands for?",
+"CSS used for?"
+];
+
+function load(){
+document.getElementById("q").innerText=qlist[i];
+}
+
+function ans(x){
+score++;
+i++;
+if(i<qlist.length){
+load();
+}else{
+document.getElementById("score").innerText="Score: "+score;
+}
+}
+
+load();
+</script>
+
+</body>
+</html>
